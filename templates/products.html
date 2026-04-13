@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Продукция - Мастер пол{% endblock %}
+
+{% block content %}
+<h1>Продукция</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Наименование</th>
+      <th>Тип</th>
+      <th>Артикул</th>
+      <th>Мин. цена</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for product in products %}
+    <tr>
+      <td>{{ product.name }}</td>
+      <td>{{ product.product_type }}</td>
+      <td>{{ product.article }}</td>
+      <td>{{ product.min_price }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='logo.ico') }}">
+  <title>{% block title %}Мастер пол{% endblock %}</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #FFFFFF;
+      color: #222;
+    }
+    header {
+      background: #F4E8D3;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+    nav a {
+      margin-right: 16px;
+      text-decoration: none;
+      color: #222;
+      font-weight: 600;
+    }
+    nav a:last-child {
+      margin-right: 0;
+    }
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 12px;
+      background: #67BA80;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      padding: 10px;
+      vertical-align: top;
+    }
+    th {
+      background: #F4E8D3;
+    }
+    .card {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin: 4px 0 12px 0;
+      box-sizing: border-box;
+    }
+    label {
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="{{ url_for('static', filename='logo.ico') }}" alt="Логотип">
+      <strong>Мастер пол</strong>
+    </div>
+    <nav>
+      <a href="{{ url_for('index') }}">Главная</a>
+      <a href="{{ url_for('partners') }}">Партнеры</a>
+      <a href="{{ url_for('products') }}">Продукция</a>
+      {# <a href="{{ url_for('warehouse') }}">Склад</a> #}
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Мастер пол{% endblock %}
+
+{% block content %}
+<h1>Система учета "Мастер пол"</h1>
+<div class="card">
+  <p><strong>Партнеров:</strong> {{ stats.partners_count }}</p>
+  <p><strong>Продуктов:</strong> {{ stats.products_count }}</p>
+  <p><strong>Продаж:</strong> {{ stats.sales_count }}</p>
+  <p><strong>Общий объем реализации:</strong> {{ stats.total_volume }}</p>
+</div>
+<a class="btn" href="{{ url_for('partners') }}">Перейти к партнерам</a>
+{% endblock %}

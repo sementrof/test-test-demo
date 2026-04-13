@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Новый партнер - Мастер пол{% endblock %}
+
+{% block content %}
+<h1>Добавить партнера</h1>
+
+<form method="post">
+  <label>Тип партнера</label>
+  <input name="partner_type" required>
+
+  <label>Наименование</label>
+  <input name="name" required>
+
+  <label>ФИО директора</label>
+  <input name="director_name" required>
+
+  <label>Email</label>
+  <input name="email" type="email">
+
+  <label>Телефон</label>
+  <input name="phone">
+
+  <label>Юридический адрес</label>
+  <input name="legal_address">
+
+  <label>ИНН</label>
+  <input name="inn" required>
+
+  <label>Рейтинг</label>
+  <input name="rating" type="number" min="0" value="0" required>
+
+  <button class="btn" type="submit">Сохранить</button>
+</form>
+{% endblock %}

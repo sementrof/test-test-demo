@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Партнеры - Мастер пол{% endblock %}
+
+{% block content %}
+<h1>Партнеры</h1>
+<a class="btn" href="{{ url_for('create_partner') }}">Добавить партнера</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>Тип</th>
+      <th>Наименование</th>
+      <th>Директор</th>
+      <th>Телефон</th>
+      <th>Рейтинг</th>
+      <th>Объем продаж</th>
+      <th>Скидка</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for partner in partners %}
+    <tr>
+      <td>{{ partner.partner_type }}</td>
+      <td>{{ partner.name }}</td>
+      <td>{{ partner.director_name }}</td>
+      <td>{{ partner.phone }}</td>
+      <td>{{ partner.rating }}</td>
+      <td>{{ partner.total_sales }}</td>
+      <td>{{ partner.discount }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
