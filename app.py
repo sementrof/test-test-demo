@@ -12,17 +12,6 @@ DATABASE_URL = os.getenv(
 app = Flask(__name__)
 engine = create_engine(DATABASE_URL, future=True)
 
-
-# Складской функционал временно отключен по запросу.
-# def init_warehouse_tables() -> None:
-#     with engine.begin() as conn:
-#         conn.execute(text("CREATE TABLE IF NOT EXISTS materials (...)"))
-#         conn.execute(text("CREATE TABLE IF NOT EXISTS material_movements (...)"))
-#         conn.execute(text("CREATE TABLE IF NOT EXISTS product_movements (...)"))
-#
-# init_warehouse_tables()
-
-
 def calculate_discount(total_sales: int) -> int:
     if total_sales >= 300000:
         return 15
@@ -146,18 +135,6 @@ def products():
     return render_template("products.html", products=products_list)
 
 
-# Складской функционал временно отключен по запросу.
-# @app.get("/warehouse")
-# def warehouse():
-#     ...
-#
-# @app.post("/warehouse/material-move")
-# def create_material_movement():
-#     ...
-#
-# @app.post("/warehouse/product-move")
-# def create_product_movement():
-#     ...
 
 
 if __name__ == "__main__":
